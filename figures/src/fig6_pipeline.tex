@@ -1,0 +1,19 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\definecolor{navy}{HTML}{17365D}\definecolor{ice}{HTML}{EAF1F8}\definecolor{sand}{HTML}{FBF1DC}
+\tikzset{b/.style={draw=navy,fill=ice,rounded corners=2pt,align=center,minimum height=8mm,inner sep=5pt},
+ h/.style={b,fill=sand}, a/.style={-{Stealth},draw=navy,thick}, t/.style={font=\bfseries,text=navy}}
+\begin{document}\begin{tikzpicture}
+
+\node[b](d) at (0,0){Data generation\\API or synthetic};
+\node[b](t) at (4.5,0){Fine-tuning\\local GPU};
+\node[b](q) at (9,0){Quantize and export\\GGUF / AWQ};
+\node[b](i) at (9,-2.5){Inference engine\\llama.cpp, KTransformers};
+\node[b](h) at (4.5,-2.5){Local agent harness};
+\node[b](e) at (0,-2.5){Evaluation\\verifiable outcomes};
+\draw[a](d)--(t);\draw[a](t)--(q);\draw[a](q)--(i);\draw[a](i)--(h);\draw[a](h)--(e);
+\node[h,minimum width=13cm](p) at (4.5,-4.8){Provenance layer: SHA-256 hash chain, redaction, audit trail};
+\draw[a](e)--(e|-p.north);\draw[a](h)--(h|-p.north);\draw[a](i)--(i|-p.north);
+\end{tikzpicture}\end{document}

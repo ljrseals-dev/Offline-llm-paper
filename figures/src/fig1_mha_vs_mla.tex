@@ -1,0 +1,22 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\definecolor{navy}{HTML}{17365D}\definecolor{ice}{HTML}{EAF1F8}\definecolor{sand}{HTML}{FBF1DC}
+\tikzset{b/.style={draw=navy,fill=ice,rounded corners=2pt,align=center,minimum height=8mm,inner sep=5pt},
+ h/.style={b,fill=sand}, a/.style={-{Stealth},draw=navy,thick}, t/.style={font=\bfseries,text=navy}}
+\begin{document}\begin{tikzpicture}
+
+\node[t](A) at (0,0){Standard MHA};
+\node[b,below=3mm of A](x){Input $h_t$};
+\node[b,below=6mm of x](kv){Full $K,V$ for\\every head};
+\node[h,below=6mm of kv](c){KV cache grows with\\$n_{heads}\,d_{head}$ per token};
+\node[b,below=6mm of c](at){Attention$(Q,K,V)$};
+\draw[a](x)--(kv);\draw[a](kv)--(c);\draw[a](c)--(at);
+\node[t](B) at (7,0){MLA};
+\node[b,below=3mm of B](y){Input $h_t$};
+\node[b,below=6mm of y](d){Down-project\\$c^{KV}_t=W^{DKV}h_t$};
+\node[h,below=6mm of d](e){Cache only latent $c^{KV}_t$\\$d_c \ll n_{heads}\,d_{head}$};
+\node[b,below=6mm of e](u){Up-project on demand\\$K=W^{UK}c,\;V=W^{UV}c$};
+\draw[a](y)--(d);\draw[a](d)--(e);\draw[a](e)--(u);
+\end{tikzpicture}\end{document}

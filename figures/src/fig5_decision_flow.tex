@@ -1,0 +1,19 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\definecolor{navy}{HTML}{17365D}\definecolor{ice}{HTML}{EAF1F8}\definecolor{sand}{HTML}{FBF1DC}
+\tikzset{b/.style={draw=navy,fill=ice,rounded corners=2pt,align=center,minimum height=8mm,inner sep=5pt},
+ h/.style={b,fill=sand}, a/.style={-{Stealth},draw=navy,thick}, t/.style={font=\bfseries,text=navy}}
+\begin{document}\begin{tikzpicture}
+
+\node[h](s) at (0,0){START: what is your goal?};
+\foreach \i/\g/\act in {0/Understand the\\architecture/Study the MLA and MoE papers,
+ 1/Run a large\\model locally/{Over \$15k: dual-socket, 512 GB RAM, RTX 4090 (Q4)\\Otherwise: API for the large model, distill to 7B--32B},
+ 2/Fine-tune\\for a task/{Generate data by API $\to$ filter by verifiable outcome\\$\to$ SFT on 7B--32B $\to$ evaluate against teacher},
+ 3/Build an\\offline agent/{7B--32B model $\to$ local tool harness\\$\to$ hash-chain log $\to$ local vector store and memory}}{
+ \node[b,text width=26mm](g\i) at (0,-1.9-\i*1.9){\g};
+ \node[b,fill=white,text width=88mm,right=8mm of g\i](r\i){\act};
+ \draw[a](g\i)--(r\i);
+ \draw[a](s.west)-|([xshift=-6mm]g\i.west)--(g\i.west);}
+\end{tikzpicture}\end{document}

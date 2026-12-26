@@ -1,0 +1,18 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\definecolor{navy}{HTML}{17365D}\definecolor{ice}{HTML}{EAF1F8}\definecolor{sand}{HTML}{FBF1DC}
+\tikzset{b/.style={draw=navy,fill=ice,rounded corners=2pt,align=center,minimum height=8mm,inner sep=5pt},
+ h/.style={b,fill=sand}, a/.style={-{Stealth},draw=navy,thick}, t/.style={font=\bfseries,text=navy}}
+\begin{document}\begin{tikzpicture}
+
+\node[b](x) at (0,0){Token representation $x$};
+\node[h](s) at (-4,-2){Shared expert\\(always on)};
+\node[b](r) at (2,-2){Router / gate\\top-8 of 256};
+\node[b](e1) at (0,-4){$E_{i_1}$};\node[b](e2) at (2,-4){$E_{i_2}$};\node(d) at (3.3,-4){$\cdots$};\node[b](e8) at (4.6,-4){$E_{i_8}$};
+\node[h](o) at (0,-6){Weighted sum};
+\draw[a](x)--(s);\draw[a](x)--(r);\draw[a](r)--(e1);\draw[a](r)--(e2);\draw[a](r)--(e8);
+\draw[a](s)|-(o);\draw[a](e1)--(o);\draw[a](e2)--(o);\draw[a](e8)|-(o);
+\node at (0,-7){Active: 9 of 257 experts $\approx 3.5\%$};
+\end{tikzpicture}\end{document}

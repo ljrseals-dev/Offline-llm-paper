@@ -1,0 +1,20 @@
+\documentclass[tikz,border=8pt]{standalone}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\definecolor{navy}{HTML}{17365D}\definecolor{ice}{HTML}{EAF1F8}\definecolor{sand}{HTML}{FBF1DC}
+\tikzset{b/.style={draw=navy,fill=ice,rounded corners=2pt,align=center,minimum height=8mm,inner sep=5pt},
+ h/.style={b,fill=sand}, a/.style={-{Stealth},draw=navy,thick}, t/.style={font=\bfseries,text=navy}}
+\begin{document}\begin{tikzpicture}
+
+\node[b,text width=29mm](at){MLA attention};
+\node[b,text width=29mm,right=4mm of at](g){Router / gate};
+\node[t,above=3mm of at.north east](G){GPU: at least 14 GB VRAM};
+\node[draw=navy,thick,fit=(at)(g)(G),inner sep=8pt](gpu){};
+\node[h,text width=29mm,below=26mm of at](s){Routed experts\\(Q4, stay in RAM)};
+\node[h,text width=29mm,below=26mm of g](m){CPU kernels\\(AMX / AVX-512)};
+\node[t,below=3mm of s.south east](C){CPU: about 382 GB DRAM};
+\node[draw=navy,thick,fit=(s)(m)(C),inner sep=8pt](cpu){};
+\draw[a,<->](gpu)--node[right,align=left]{PCIe: activations and results,\\not expert weights}(cpu);
+\draw[a](s)--(m);
+\end{tikzpicture}\end{document}
